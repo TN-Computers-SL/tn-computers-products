@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T&N Computers - Products</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  .categories { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .category-btn {
+    padding: 8px 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .category-btn:hover { background: #0056b3; }
+  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+  .item-card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    background: #f9f9f9;
+  }
+  .item-card img { width: 100%; height: 150px; object-fit: contain; }
+</style>
+</head>
+<body>
+
+<h1>T&N Computers Products</h1>
+
+<!-- Categories -->
+<div class="categories">
+  <button class="category-btn" onclick="filterItems('all')">All</button>
+  <button class="category-btn" onclick="filterItems('mouse')">Mouse</button>
+  <button class="category-btn" onclick="filterItems('speakers')">Speakers</button>
+  <button class="category-btn" onclick="filterItems('ram')">RAM</button>
+  <button class="category-btn" onclick="filterItems('headset')">Headset</button>
+  <button class="category-btn" onclick="filterItems('keyboard')">Keyboard</button>
+  <button class="category-btn" onclick="filterItems('combo')">Combo Kits</button>
+</div>
+
+<!-- Items -->
+<div class="items" id="itemsContainer"></div>
+
+<script>
+const products = [
+  { name: "Logitech M90 Mouse", category: "mouse", img: "mouse.jpg" },
+  { name: "JBL Speaker", category: "speakers", img: "speaker.jpg" },
+  { name: "8GB DDR4 RAM", category: "ram", img: "ram.jpg" },
+  { name: "Gaming Headset", category: "headset", img: "headset.jpg" },
+  { name: "Mechanical Keyboard", category: "keyboard", img: "keyboard.jpg" },
+  { name: "Keyboard + Mouse Combo", category: "combo", img: "combo.jpg" },
+];
+
+function displayItems(items) {
+  const container = document.getElementById("itemsContainer");
+  container.innerHTML = "";
+  items.forEach(item => {
+    container.innerHTML += `
+      <div class="item-card">
+        <img src="${item.img}" alt="${item.name}">
+        <h3>${item.name}</h3>
+      </div>
+    `;
+  });
+}
+
+function filterItems(category) {
+  if (category === "all") {
+    displayItems(products);
+  } else {
+    const filtered = products.filter(p => p.category === category);
+    displayItems(filtered);
+  }
+}
+
+// Show all on load
+displayItems(products);
+</script>
+
+</body>
+</html>
